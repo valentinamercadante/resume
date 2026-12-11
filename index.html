@@ -187,13 +187,11 @@
   aggiungi("presenza", "Contattami su WhatsApp",
     whatsapp && "https://wa.me/" + whatsapp + "?text=" + messaggio, "Il contatto WhatsApp sarà attivo a breve.");
 
-  // Il link lungo di Google si può anche mostrare dentro la pagina.
-  if (calendario.startsWith("https://calendar.google.com/calendar/appointments/")) {
-    const f = document.createElement("iframe");
-    f.src = calendario;
-    f.title = "Calendario delle lezioni online";
-    document.getElementById("calendario").appendChild(f);
-  }
+  // Il calendario si vede anche dentro la pagina (serve il link lungo di Google).
+  const f = document.createElement("iframe");
+  f.src = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ1e2NhGt60JCOccM_cJiE7LB-wbbrZ6yJAR4rTnNG3fsHi_WwmKvP1OlITauaCZeN2aZYC_Cba5?gv=true";
+  f.title = "Calendario delle lezioni online";
+  document.getElementById("calendario").appendChild(f);
   document.getElementById("anno").textContent = new Date().getFullYear();
 </script>
 </body>
